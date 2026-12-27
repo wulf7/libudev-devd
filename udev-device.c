@@ -168,6 +168,12 @@ udev_device_get_tags_list_entry(struct udev_device *ud)
 	return (udev_list_entry_get_first(udev_device_get_tags_list(ud)));
 }
 
+LIBUDEV_EXPORT struct udev_list_entry *
+udev_device_get_current_tags_list_entry(struct udev_device *ud)
+{
+	return udev_device_get_tags_list_entry(ud);
+}
+
 LIBUDEV_EXPORT int
 udev_device_has_tag(struct udev_device *ud, const char *tag)
 {
@@ -176,6 +182,12 @@ udev_device_has_tag(struct udev_device *ud, const char *tag)
 	TRC("(%p, %s)", ud, tag);
 	ule = udev_list_entry_get_first(udev_device_get_tags_list(ud));
 	return (udev_list_entry_get_by_name(ule, tag) != NULL);
+}
+
+LIBUDEV_EXPORT int
+udev_device_has_current_tag(struct udev_device *ud, const char *tag)
+{
+	return udev_device_has_tag(ud, tag);
 }
 
 struct udev_list *
